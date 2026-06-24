@@ -38,9 +38,19 @@ fun ClickDemo(modifier: Modifier = Modifier) {
     }
 
     Box(
-        modifier = modifier
-            .clickable { clickHandler() }
-            .background(bgColor)
+        modifier = Modifier
+            .padding(10.dp)
+            .background(Color.Blue)
             .size(100.dp)
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onPress = { tapHandler("onPress Detected") },
+                    onDoubleTap = { tapHandler("onDoubleTap Detected") },
+                    onLongPress = { tapHandler("onLongPress Detected") },
+                    onTap = { tapHandler("onTap Detected") }
+                )
+            }
     )
+    Text(text = textState, fontSize = 20.sp)
+}
 }
