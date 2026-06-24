@@ -24,33 +24,28 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ClickDemo(modifier)
+    PointerInputDrag(modifier)
 }
 
 @Composable
-fun ClickDemo(modifier: Modifier = Modifier) {
-    var colorState by remember { mutableStateOf(true) }
-    var bgColor by remember { mutableStateOf(Color.Blue) }
+fun PointerInputDrag(modifier: Modifier = Modifier) {
+    var xOffset by remember { mutableStateOf(0f) }
+    var yOffset by remember { mutableStateOf(0f) }
 
-    val clickHandler = {
-        colorState = !colorState
-        bgColor = if (colorState) Color.Blue else Color.DarkGray
+    Box(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .offset {
+                    IntOffset(xOffset.roundToInt(), yOffset.roundToInt())
+                }
+                .background(Color.Blue)
+                .size(100.dp)
+                .pointerInput(Unit) {
+                    detectDragGestures { _, distance ->
+                        xOffset += distance.x
+                        yOffset += distance.y
+                    }
+                }
+        )
     }
-
-    Box(
-        modifier = Modifier
-            .padding(10.dp)
-            .background(Color.Blue)
-            .size(100.dp)
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onPress = { tapHandler("onPress Detected") },
-                    onDoubleTap = { tapHandler("onDoubleTap Detected") },
-                    onLongPress = { tapHandler("onLongPress Detected") },
-                    onTap = { tapHandler("onTap Detected") }
-                )
-            }
-    )
-    Text(text = textState, fontSize = 20.sp)
-}
 }
