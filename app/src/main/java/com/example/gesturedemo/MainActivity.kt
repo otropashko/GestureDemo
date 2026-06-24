@@ -24,29 +24,21 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ScrollableModifier(modifier)
+    ScrollModifiers(modifier)
 }
 
 @Composable
-fun ScrollableModifier(modifier: Modifier = Modifier) {
-    var offset by remember { mutableStateOf(0f) }
+fun ScrollModifiers(modifier: Modifier = Modifier) {
+    val image = ImageBitmap.imageResource(id = R.drawable.vacation)
 
     Box(
         modifier = modifier
-            .fillMaxSize()
-            .scrollable(
-                orientation = Orientation.Vertical,
-                state = rememberScrollableState { distance ->
-                    offset += distance
-                    distance
-                }
-            )
+            .size(150.dp)
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState())
     ) {
-        Box(
-            modifier = Modifier
-                .size(90.dp)
-                .offset { IntOffset(0, offset.roundToInt()) }
-                .background(Color.Red)
-        )
+        Canvas(modifier = Modifier.size(360.dp, 270.dp)) {
+            drawImage(image, topLeft = Offset.Zero)
+        }
     }
 }
